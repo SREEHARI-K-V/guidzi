@@ -1,0 +1,155 @@
+
+{% extends "admin_panel.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency List</title>
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table th, table td {
+            vertical-align: middle;
+        }
+        .details {
+            margin-top: 20px;
+            display: none; /* Hide details section by default */
+        }
+        .modal-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        .btn-info {
+            background-color: #17a2b8;
+        }
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Agency List</h2>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Gender</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agency in agencies %}
+                <tr>
+                    
+                    <td>{{ agency.full_name }}</td>
+                    <td>{{ agency.email }}</td>
+                    <td>{{ agency.phone_number }}</td>
+                    <td>{{ agency.gender }}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="showDetails({{ agency.id }})">View Details</button>
+                        <a href="{% url 'delete_agency' agency.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this agency?');">Delete</a>
+                    </td>
+                </tr>
+
+                <!-- Hidden details section for each agency -->
+                <tr id="details{{ agency.id }}" class="details">
+                    <td colspan="5">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <th>Email</th>
+                                        <td>{{ agency.email }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Password</th>
+                                        <td>{{ agency.password }}</td> <!-- Handle this securely in a real application -->
+                                    </tr>
+                                    <tr>
+                                        <th>Date of Birth</th>
+                                        <td>{{ agency.birth_date }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>{{ agency.address }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Proof of Identification</th>
+                                        <td>{{ agency.proof }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Phone Number</th>
+                                        <td>{{ agency.phone_number }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Gender</th>
+                                        <td>{{ agency.gender }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Profile Picture</th>
+                                        <td>
+                                            {% if agency.profile_pic %}
+                                                <img src="{{ agency.profile_pic.url }}" alt="Profile Picture" style="width: 150px; height: auto;">
+                                            {% else %}
+                                                <img src="/static/images/default_profile.png" alt="Default Profile Picture" style="width: 150px; height: auto;">
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="hideDetails({{ agency.id }})">Hide Details</button>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No agencies found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Include Bootstrap JS for better interaction -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        function showDetails(agencyId) {
+            document.getElementById('details' + agencyId).style.display = 'table-row';
+        }
+
+        function hideDetails(agencyId) {
+            document.getElementById('details' + agencyId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+{% endblock %}

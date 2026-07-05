@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://tse3.mm.bing.net/th?id=OIP.s2Y_FhP1qhWLVyJdPPZaAQHaF7&pid=Api&P=0&h=180') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(8px);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+        .card {
+            width: 100%;
+            max-width: 500px;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        .card-header {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+        }
+        .card-header h3 {
+            margin: 0;
+            font-weight: bold;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #ff9966, #ff5e62);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #ff5e62, #ff9966);
+        }
+        .btn-secondary {
+            margin-top: 10px;
+        }
+    </style>
+    <script>
+        function validateForm(event) {
+            const name = document.getElementById('name').value.trim();
+            const phno = document.getElementById('phno').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            const namePattern = /^[A-Za-z\s]+$/;
+            const phnoPattern = /^\d{10}$/;
+            const emailPattern = /^[a-z0-9]+@[a-z]+\.[a-z]{2,3}$/;
+            const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/;
+
+            if (!namePattern.test(name)) {
+                alert('Name should contain only letters and spaces.');
+                event.preventDefault();
+                return false;
+            }
+
+            if (!phnoPattern.test(phno)) {
+                alert('Phone number should contain exactly 10 digits.');
+                event.preventDefault();
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                alert('Email should be in lowercase and must contain "@" and a valid domain like ".com".');
+                event.preventDefault();
+                return false;
+            }
+
+            if (!passwordPattern.test(password)) {
+                alert('Password must contain at least one uppercase letter, one lowercase letter, one digit, one special character, and be at least 8 characters long.');
+                event.preventDefault();
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="card shadow-lg">
+        <div class="card-header text-center">
+            <h3>Teacher Registration</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/teacher_reg/" enctype="multipart/form-data" onsubmit="return validateForm(event)">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control form-control-sm" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select form-select-sm" id="gender" name="gender" required>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHERS">Others</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="department" class="form-label">Department</label>
+                    <select class="form-select form-select-sm" id="department" name="department" required>
+                        <option value="BCOM">BCOM</option>
+                        <option value="EL">Electronics</option>
+                        <option value="CS">Computer Science</option>
+                        <option value="BCA">BCA</option>
+                    </select>
+                </div>
+
+             
+
+                <div class="mb-3">
+                    <label for="phno" class="form-label">Phone Number</label>
+                    <input type="number" class="form-control form-control-sm" id="phno" name="phno" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control form-control-sm" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control form-control-sm" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="profilepic" class="form-label">Profile Picture</label>
+                    <input type="file" class="form-control form-control-sm" id="profilepic" name="profilepic" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

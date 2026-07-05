@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 py-10">
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded shadow">
+        <h1 class="text-2xl font-bold mb-6">Enter Your Details</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Personal Details -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <input type="text" name="name" placeholder="Full Name" class="border p-2" required>
+                
+                <!-- Gender as Radio Buttons -->
+                <div class="flex items-center">
+                    <label class="mr-2">Gender:</label>
+                    <label class="mr-4">
+                        <input type="radio" name="gender" value="Male"> Male
+                    </label>
+                    <label class="mr-4">
+                        <input type="radio" name="gender" value="Female"> Female
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="Other"> Other
+                    </label>
+                </div>
+                
+                <input type="text" name="title" placeholder="Professional Title" class="border p-2" required>
+                <input type="text" name="address" placeholder="Address" class="border p-2">
+                <input type="email" name="email" placeholder="Email" class="border p-2">
+                <input type="url" name="social" placeholder="LinkedIn URL" class="border p-2">
+                <input type="text" name="number" placeholder="Phone Number" class="border p-2">
+            </div>
+
+            <!-- Objective -->
+            <textarea name="objective" placeholder="Objective" class="border p-2 w-full mb-4" required></textarea>
+
+            <!-- Work Experience -->
+            <h2 class="text-lg font-bold mb-2">Work Experience</h2>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <input type="text" name="company_name" placeholder="Company Name" class="border p-2" >
+                <input type="text" name="job_title" placeholder="Job Title" class="border p-2" >
+                <textarea name="job_works" placeholder="Job Responsibilities" class="border p-2 w-full"></textarea>
+                <input type="date" name="job_date_from" class="border p-2">
+                <input type="date" name="job_date_to" class="border p-2">
+            </div>
+
+            <!-- Education -->
+            <h2 class="text-lg font-bold mb-2">Education</h2>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <input type="text" name="college_name" placeholder="College Name" class="border p-2" required>
+                <input type="text" name="course" placeholder="Course" class="border p-2" required>
+                <textarea name="course_modules" placeholder="Course Modules" class="border p-2 w-full"></textarea>
+                <input type="text" name="gpa" placeholder="GPA" class="border p-2" required>
+            </div>
+            <div class="mb-4">
+                <label for="profile_picture" class="block mb-2">Profile Picture:</label>
+                <input type="file" name="profile_picture" id="profile_picture" accept="image/*" class="border rounded p-2">
+            </div>
+        
+            <!-- Skills as Multiple Selectable Options -->
+            <div class="mb-4">
+                <label class="block mb-2">Skills:</label>
+                <div class="grid grid-cols-2 gap-4">
+                    <label><input type="checkbox" name="skills" value="Effective communication"> Effective communication</label>
+                    <label><input type="checkbox" name="skills" value="Teamwork"> Teamwork</label>
+                    <label><input type="checkbox" name="skills" value="Creativity"> Creativity</label>
+                    <label><input type="checkbox" name="skills" value="Problem-solving"> Problem-solving</label>
+                    <label><input type="checkbox" name="skills" value="Leadership"> Leadership</label>
+                    <label><input type="checkbox" name="skills" value="Time management"> Time management</label>
+                    <label><input type="checkbox" name="skills" value="Critical thinking"> Critical thinking</label>
+                    <label><input type="checkbox" name="skills" value="Data analysis"> Data analysis</label>
+                    <label><input type="checkbox" name="skills" value="Web analytics"> Web analytics</label>
+                    <label><input type="checkbox" name="skills" value="Email marketing"> Email marketing</label>
+                    <label><input type="checkbox" name="skills" value="Web scraping"> Web scraping</label>
+                    <label><input type="checkbox" name="skills" value="CRO and A/B Testing"> CRO and A/B Testing</label>
+                    <label><input type="checkbox" name="skills" value="Data visualization"> Data visualization</label>
+                    <label><input type="checkbox" name="skills" value="Search Engine and Keyword Optimization"> Search Engine and Keyword Optimization</label>
+                    <label><input type="checkbox" name="skills" value="Adobe Creative Suite"> Adobe Creative Suite</label>
+                    <label><input type="checkbox" name="skills" value="Infographics"> Infographics</label>
+                    <label><input type="checkbox" name="skills" value="Research and data analysis"> Research and data analysis</label>
+                    <label><input type="checkbox" name="skills" value="Technical writing"> Technical writing</label>
+                    <label><input type="checkbox" name="skills" value="Cloud networking and file sharing"> Cloud networking and file sharing</label>
+                    <label><input type="checkbox" name="skills" value="Microsoft Excel"> Microsoft Excel</label>
+                    <label><input type="checkbox" name="skills" value="Big Data Analysis & SQL"> Big Data Analysis & SQL</label>
+                    <label><input type="checkbox" name="skills" value="Accounting Software"> Accounting Software</label>
+                    <label><input type="checkbox" name="skills" value="HTML/CSS"> HTML/CSS</label>
+                    <label><input type="checkbox" name="skills" value="Javascript"> Javascript</label>
+                    <label><input type="checkbox" name="skills" value="Wordpress"> Wordpress</label>
+                    <label><input type="checkbox" name="skills" value="SEO"> SEO</label>
+                    <label><input type="checkbox" name="skills" value="Adobe Photoshop"> Adobe Photoshop</label>
+                    <label><input type="checkbox" name="skills" value="Testing/Debugging"> Testing/Debugging</label>
+                    <label><input type="checkbox" name="skills" value="Data Mapping"> Data Mapping</label>
+                    <label><input type="checkbox" name="skills" value="Agile Business Analysis"> Agile Business Analysis</label>
+                    <label><input type="checkbox" name="skills" value="Machine learning"> Machine learning</label>
+                    <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                    <label><input type="checkbox" name="skills" value="Django"> Django</label>
+                    <label><input type="checkbox" name="skills" value="Web Development"> Web Development</label>
+                    <label><input type="checkbox" name="skills" value="Database"> Database</label>
+                    <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Generate Resume</button>
+        </form>
+
+        <!-- Section for Previous Resumes -->
+        <div class="col-sm-4 mt-10">
+            <h4 class="alert alert-primary text-center font-bold" style="font-family: Lucida Console, Courier New, monospace;">View Resumes</h4><br>
+            {% if resumes %}
+                {% for resume in resumes %}
+                    <a href="{% url 'resume' resume.id %}"><h6 class="alert alert-success text-center">{{ resume.name }}</h6></a> <!-- Resume view link -->
+                    <form action="{% url 'resume' resume.id %}" method="POST">
+                        {% csrf_token %}
+                        <h6 class="alert alert-danger text-center p-0">
+                            <input type="submit" class="btn" value="View">
+                        </h6> <!-- Delete button -->
+                    </form>
+                    <hr>
+                {% endfor %}
+            {% else %}
+                <h4 class="alert alert-danger text-center p-0 " style="font-family: Lucida Console, Courier New, monospace; ">Empty</h4>  <!-- Empty message if no resumes -->
+            {% endif %}
+        </div>
+        <!-- Back Button -->
+         <br>
+    <div class="mt-4 text-center">
+        <a href="/index/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Background image with blur */
+        body {
+            background: url('https://tse2.mm.bing.net/th?id=OIP.4XilhnWaJuvneIF6HF4AzgHaEO&pid=Api&P=0&h=180') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Transparent form container */
+        .form-container {
+            background: transparent; /* No background */
+            border: 2px solid rgba(255, 255, 255, 0.5); /* Optional: Light border for better visibility */
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+
+        /* Font styling */
+        h2, label, p, input, textarea, select, button {
+            color: black; /* Black font color */
+        }
+
+        /* Input fields */
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.5); /* Slightly transparent background for inputs */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #facc15; /* Yellow on focus */
+            box-shadow: 0 0 5px #facc15;
+        }
+
+        /* Button styling */
+        button {
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #facc15;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-center p-4">
+
+    <div class="form-container max-w-lg w-full">
+        <h2 class="text-4xl font-bold text-center mb-8">Create New Agency</h2>
+        
+        <form id="agencyForm" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Full Name -->
+            <div class="form-group mb-6">
+                <label for="full_name" class="block text-lg font-medium mb-2">Full Name</label>
+                <input type="text" id="full_name" name="full_name" pattern="[A-Za-z\s]+" 
+                       title="Full name should only contain letters and spaces" 
+                       required class="w-full p-3">
+            </div>
+
+            <!-- Email -->
+            <div class="form-group mb-6">
+                <label for="email" class="block text-lg font-medium mb-2">Email</label>
+                <input type="email" id="email" name="email" 
+                       required class="w-full p-3">
+            </div>
+
+            <!-- Password -->
+            <div class="form-group mb-6 relative">
+                <label for="password" class="block text-lg font-medium mb-2">Password</label>
+                <input type="password" id="password" name="password" 
+                       required class="w-full p-3">
+                <p class="text-sm mt-1">Password must contain at least one uppercase letter, one digit, and one special character.</p>
+                <button type="button" id="togglePassword" class="absolute right-3 top-12 text-gray-600">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <!-- Birth Date -->
+            <div class="form-group mb-6">
+                <label for="birth_date" class="block text-lg font-medium mb-2">Birth Date</label>
+                <input type="date" id="birth_date" name="birth_date" 
+                       required class="w-full p-3">
+            </div>
+
+            <!-- Address -->
+            <div class="form-group mb-6">
+                <label for="address" class="block text-lg font-medium mb-2">Address</label>
+                <textarea id="address" name="address" 
+                          required class="w-full p-3"></textarea>
+            </div>
+
+            <!-- Aadhaar Number -->
+            <div class="form-group mb-6">
+                <label for="proof" class="block text-lg font-medium mb-2">Aadhaar Number</label>
+                <input type="text" id="proof" name="proof" pattern="\d{12}" 
+                       title="Aadhaar number must be 12 digits" 
+                       required class="w-full p-3">
+            </div>
+
+            <!-- Upload Proof -->
+            <div class="form-group mb-6">
+                <label for="proof_file" class="block text-lg font-medium mb-2">Upload Proof</label>
+                <input type="file" id="proof_file" name="proof_file" accept=".jpg,.jpeg,.png,.pdf" 
+                       required class="w-full p-3">
+                <p class="text-sm">Accepted file types: .jpg, .jpeg, .png, .pdf</p>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group mb-6">
+                <label for="phone_number" class="block text-lg font-medium mb-2">Phone Number</label>
+                <input type="text" id="phone_number" name="phone_number" pattern="\d{10}" 
+                       title="Phone number must be exactly 10 digits" 
+                       required maxlength="10" class="w-full p-3">
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group mb-6">
+                <label for="gender" class="block text-lg font-medium mb-2">Gender</label>
+                <select id="gender" name="gender" required class="w-full p-3">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-yellow-500 text-black py-3 rounded-md font-semibold hover:bg-yellow-400">
+                Create Agency
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordField = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+    </script>
+</body>
+</html>

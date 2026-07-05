@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Profile</title>
+
+    <!-- Load static files -->
+    {% load static %}
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom styling for the profile picture */
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .file-input-wrapper input {
+            display: none;
+        }
+
+        .form-container {
+            max-width: 900px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group input {
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-center bg-gradient-to-r from-yellow-400 via-white to-yellow-600">
+
+    <div class="form-container w-full p-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-semibold text-blue-700 mb-4">Create New Agency Profile</h2>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'agency_profile' %}" id="agencyForm">
+            {% csrf_token %}
+
+            <!-- Profile Picture Section -->
+            <div class="form-group text-center mb-6">
+                {% if profile_pic %}
+                    <img src="{{ profile_pic.url }}" class="profile-photo mx-auto" alt="Profile Picture">
+                {% else %}
+                    <img src="{% static 'images/default_profile.png' %}" class="profile-photo mx-auto" alt="Default Profile Picture">
+                {% endif %}
+                <div class="file-input-wrapper mt-3">
+                    <input type="file" id="profile_pic" name="profile_pic" class="form-control-file mt-3">
+                </div>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="full_name" class="text-gray-700 font-semibold block">Full Name</label>
+                    <input type="text" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="full_name" pattern="[A-Za-z\s]+" title="Full name should only contain letters and spaces" name="full_name" value="{{ full_name }}" readonly>
+                </div>
+
+                <div>
+                    <label for="email" class="text-gray-700 font-semibold block">Email</label>
+                    <input type="email" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="email" name="email" value="{{ email }}" readonly>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="password" class="text-gray-700 font-semibold block">Password</label>
+                    <input type="password" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="password" name="password" value="{{ password }}" readonly>
+                </div>
+
+                <div>
+                    <label for="birth_date" class="text-gray-700 font-semibold block">Date of Birth</label>
+                    <input type="date" id="birth_date" name="birth_date" value="{{ birth_date|date:'Y-m-d' }}" readonly class="form-control w-full px-4 py-2 border rounded-md text-gray-800">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="address" class="text-gray-700 font-semibold block">Address</label>
+                    <input type="text" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="address" name="address" value="{{ address }}" readonly>
+                </div>
+
+                <div>
+                    <label for="proof" class="text-gray-700 font-semibold block">Aadhaar Number</label>
+                    <input type="text" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="proof" pattern="\d{12}" title="Aadhaar number must be 12 digits" name="proof" value="{{ proof }}" readonly>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="phone_number" class="text-gray-700 font-semibold block">Phone Number</label>
+                    <input type="text" class="form-control w-full px-4 py-2 border rounded-md text-gray-800" id="phone_number" pattern="\d{10}" title="Phone number must be exactly 10 digits" name="phone_number" value="{{ phone_number }}" readonly>
+                </div>
+
+                <div>
+                    <label for="gender" class="text-gray-700 font-semibold block">Gender</label>
+                    <input type="text" id="gender" name="gender" value="{{ gender }}" readonly class="form-control w-full px-4 py-2 border rounded-md text-gray-800">
+                </div>
+            </div>
+
+            <!-- Buttons for Edit and Save -->
+            <div class="flex justify-between items-center mt-6">
+                <button type="button" id="editButton" class="bg-blue-600 text-white py-2 px-6 rounded-md hover:bg-blue-700 transition-all w-full sm:w-1/3">Edit</button>
+                <button type="submit" id="saveButton" class="bg-green-600 text-white py-2 px-6 rounded-md hover:bg-green-700 transition-all w-full sm:w-1/3" style="display:none;">Save</button>
+            </div>
+
+        </form>
+
+        <!-- Back Button -->
+        <div class="mt-4 text-center">
+            <a href="{% url 'agency_home' %}" class="bg-gray-500 text-white py-2 px-4 rounded-md hover:bg-gray-600 transition-all">Back to Home</a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthDateField = document.getElementById('birth_date');
+            
+            // Get today's date
+            const today = new Date();
+            
+            // Calculate the date 18 years ago
+            const minDate = new Date(today.setFullYear(today.getFullYear() - 18));
+            
+            // Format the minDate to YYYY-MM-DD
+            const minDateString = minDate.toISOString().split('T')[0];
+            
+            // Set the max attribute for the birth date field (under 18 years old)
+            birthDateField.setAttribute('max', minDateString);
+        });
+
+        document.getElementById('birth_date').addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            const minAge = 18;
+
+            const age = today.getFullYear() - selectedDate.getFullYear();
+            const monthDifference = today.getMonth() - selectedDate.getMonth();
+            const dayDifference = today.getDate() - selectedDate.getDate();
+
+            // Check if the user is under 18
+            if (age < minAge || (age === minAge && (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)))) {
+                alert("You must be 18 years or older to register.");
+                // Reset the date field to prevent saving
+                this.value = "";
+            }
+        });
+
+        document.getElementById('editButton').addEventListener('click', function () {
+            const inputs = document.querySelectorAll('.form-control');
+            const fileInput = document.getElementById('profile_pic');
+            const emailField = document.getElementById('email');
+            const isReadOnly = inputs[0].hasAttribute('readonly');
+
+            if (isReadOnly) {
+                // Enable editing for all fields except email
+                inputs.forEach(input => {
+                    if (input !== emailField) {
+                        input.removeAttribute('readonly');  // Make fields editable
+                    }
+                });
+                fileInput.style.display = 'block';  // Show file input for profile picture upload
+                this.style.display = 'none';  // Hide Edit button
+                document.getElementById('saveButton').style.display = 'inline-block';  // Show Save button
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Recovery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-md p-6 bg-white rounded-lg shadow-lg">
+        <h2 class="text-2xl font-semibold text-center text-blue-600 mb-6">Password Recovery</h2>
+        
+        <!-- Display messages (success or error) -->
+        {% if messages %}
+        <div class="mb-4">
+            <ul class="space-y-2">
+                {% for message in messages %}
+                <li class="p-3 bg-green-100 text-green-700 border-l-4 border-green-500 rounded-lg">
+                    {{ message }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Password Recovery Form -->
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="email" class="block text-sm font-medium text-gray-700">Enter Your Email</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    id="email" 
+                    required
+                    class="mt-2 p-3 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Your email address"
+                >
+            </div>
+            
+            <button 
+                type="submit" 
+                class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500"
+            >
+                Send Password Recovery Email
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <p class="text-sm text-gray-600">Remember your password? <a href="/agency_login/" class="text-blue-600 hover:underline">Login here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

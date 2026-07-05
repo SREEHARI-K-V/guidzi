@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+    <!-- BOOTSTRAP STYLES-->
+    <link href="{% static 'assets/css/bootstrap.css' %}" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <!-- CUSTOM STYLES-->
+    <link href="{% static 'assets/css/custom.css' %}" rel="stylesheet" />
+    <style>
+        /* Default Styles */
+        body {
+            background: #f4f7fa;
+            font-family: 'Roboto', sans-serif;
+        }
+        .navbar {
+            background-color: #343a40;
+        }
+        .navbar-brand {
+            color: #ffffff !important;
+        }
+        .navbar-nav > li > a {
+            color: #ffffff !important;
+        }
+        .sidebar-collapse {
+            background-color: #3c3f41;
+        }
+        .nav > li > a {
+            color: #ffffff;
+        }
+        .nav > li > a:hover {
+            background-color: #495057;
+            transition: background-color 0.3s ease;
+        }
+        .user-image {
+            border-radius: 50%;
+            margin: 20px 0;
+        }
+        .card {
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+        /* Dark Theme Styles */
+        .dark-theme {
+            background-color: #343a40;
+            color: white;
+        }
+        .dark-theme .navbar {
+            background-color: #222;
+        }
+        .dark-theme .card {
+            background-color: #444;
+            color: white;
+        }
+        .dark-theme .btn-custom {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-cls-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/admin_panel/">Guidzi</a>
+            </div>
+            <div style="color: white; padding: 15px 50px 5px 50px; float: right; font-size: 16px;">
+                Last access: 30 May 2014 &nbsp; <a href="/logout/" class="btn btn-danger square-btn-adjust">Logout</a>
+            </div>
+        </nav>
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    
+                    <li>
+                        <a class="active-menu" href="/admin_panel/"><i class="fa fa-dashboard fa-3x"></i> Dashboard</a>
+                    </li>
+                    <!-- Other menu items -->
+                </ul>
+            </div>
+        </nav>
+        <div id="page-wrapper">
+            {% block content %}
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Dashboard Overview</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Welcome to the admin panel. Here you can manage users, payments, and more!</p>
+
+                        <!-- Dark Theme Toggle Button -->
+                        <button id="change-theme-btn" class="btn btn-custom">Toggle Dark Theme</button>
+
+                        <!-- Example of More Action Buttons -->
+                        
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Manage Users
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a href="/teachers/">Teacher List</a></li>
+                                <li><a href="/students/">Student List</a></li>
+                                <li><a href="/staffverification/">Teacher Verification</a></li>
+                                {% comment %} <li><a href="/police_list/">Police Station List</a></li>
+                                <li><a href="/agencies/">Insurance Agencies List</a></li> {% endcomment %}
+                            </ul>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Manage Jobs
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a href="/notes_list/">Note List</a></li>
+                                <li><a href="/online_class_list/">Video classes List</a></li>
+                               
+                            </ul>
+                        </div>
+                       
+
+
+                        
+
+                        {% comment %} <button class="btn btn-info">View Reports</button>
+                        <button class="btn btn-warning">Settings</button>
+                        <button class="btn btn-danger">Logout</button> {% endcomment %}
+                    </div>
+                </div>
+            </div>
+            {% endblock %}
+        </div>
+    </div>
+
+    <!-- SCRIPTS - AT THE BOTTOM TO REDUCE THE LOAD TIME-->
+    <script src="{% static 'assets/js/jquery-1.10.2.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.metisMenu.js' %}"></script>
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+
+    <script>
+        // JavaScript to toggle the dark theme
+        document.getElementById('change-theme-btn').addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+        });
+    </script>
+</body>
+</html>

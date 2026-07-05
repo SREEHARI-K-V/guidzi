@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #000000, #ffc107); /* Black to Yellow gradient background */
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <div class="container mx-auto px-6 py-12">
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="{% url 'home' %}" class="text-yellow-600 hover:text-yellow-800 flex items-center text-lg font-semibold">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <div class="bg-white shadow-md rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-gray-800 text-center">Apply for Job: {{ job.title }}</h2>
+            <p class="text-center text-gray-600 mt-2">Fill out the form below to submit your application.</p>
+        </div>
+
+        <!-- Application Form -->
+        <div class="bg-white shadow-lg rounded-lg p-8">
+            <form method="POST" class="space-y-6" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message" class="block text-lg font-semibold text-gray-700">Your Message (Optional):</label>
+                    <textarea id="message" name="message" rows="4" 
+                              class="w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-yellow-500 focus:outline-none resize-none"
+                              placeholder="Write a brief message or cover letter if you'd like."></textarea>
+                </div>
+
+                <!-- Resume Upload Field -->
+                <div class="form-group">
+                    <label for="resume" class="block text-lg font-semibold text-gray-700">Upload Resume:</label>
+                    <input type="file" id="resume" name="resume" 
+                           class="w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-yellow-500 focus:outline-none">
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit"
+                            class="px-6 py-3 bg-yellow-500 text-black text-lg font-bold rounded-lg shadow-md hover:bg-yellow-600 transition duration-300">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tailwind UI Integration for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

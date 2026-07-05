@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('https://cdn9.dissolve.com/p/D430_50_073/D430_50_073_1200.jpg') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(8px);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .profile-container {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .btn-primary, .btn-secondary {
+            width: 45%;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Student Profile</h2>
+        
+            {% load static %} <!-- Ensure the static tag is loaded -->
+            {% csrf_token %} <!-- Add CSRF token here -->
+            {% if profilepic %}
+                <img src="{{ profilepic.url }}" alt="Profile Picture" class="profile-pic">
+            {% else %}
+                <img src="{% static 'default-profile.png' %}" alt="Default Profile Picture" class="profile-pic">
+            {% endif %}
+            <p>Name: {{ name }}</p>
+            <p>Email: {{ email }}</p>
+            <p>Course: {{ course }}</p>
+            <p>Semester: {{ sem }}</p>
+            <div class="btn-group">
+                <a href="/student_update/" class="btn btn-primary">Update</a>
+                <a href="/index/" class="btn btn-secondary">Back to Home</a>
+            </div>
+       
+    </div>
+</body>
+</html>

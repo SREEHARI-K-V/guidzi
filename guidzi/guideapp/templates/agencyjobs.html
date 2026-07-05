@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Jobs</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Jobs Posted by Your Agency</h1>
+        <div class="grid gap-6">
+            {% for job in jobs %}
+                {% if job.agency.email == request.session.email %}
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold text-gray-700">{{ job.title }}</h2>
+                        <p class="text-gray-600 mt-2">{{ job.description }}</p>
+                        <p class="text-gray-500 mt-1"><span class="font-medium">Location:</span> {{ job.location }}</p>
+                        <p class="text-gray-500 mt-1"><span class="font-medium">Skills:</span> {{ job.required_skills }}</p>
+                        <p class="text-gray-500 mt-1"><span class="font-medium">Posted:</span> {{ job.posted_date }}</p>
+                        <p class="text-gray-500 mt-1"><span class="font-medium">Contact:</span> {{ job.contact_phone }}</p>
+                        {% if job.file %}
+                            <a href="{{ job.file.url }}" class="text-blue-500 hover:underline mt-2 block">Download File</a>
+                            <a href="{% url 'deletejob' job.id %}" class="text-blue-500 hover:underline mt-2 block">Delete</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% empty %}
+                <p class="text-gray-600">No jobs posted by your agency.</p>
+            {% endfor %}
+        </div>
+        <!-- Back Button -->
+        <div class="mt-4 text-center">
+            <a href="{% url 'agency_home' %}" class="bg-gray-500 text-white py-2 px-4 rounded-md hover:bg-gray-600 transition-all">Back to Home</a>
+        </div>
+
+    </div>
+</body>
+</html>

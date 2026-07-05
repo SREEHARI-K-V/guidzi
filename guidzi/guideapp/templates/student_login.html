@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background-image: url('https://cdn9.dissolve.com/p/D430_50_073/D430_50_073_1200.jpg');
+            backdrop-filter: blur(8px);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 40px; /* Increased padding */
+            border-radius: 10px;
+            width: 350px; /* Increased width */
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group input {
+            border-radius: 5px;
+        }
+
+        .btn-primary {
+            width: 100%;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function validateForm(event) {
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var errorMessage = document.getElementById('error-message');
+
+            // Check if the email contains uppercase characters or does not include @ or .com
+            var emailPattern = /^[^@]+@[a-z]+\.[a-z]{2,3}$/i;
+            if (!emailPattern.test(email)) {
+                errorMessage.innerText = 'Please enter a valid email with @ and .com';
+                errorMessage.style.display = 'block';
+                event.preventDefault();
+                return false;
+            } else if (password.trim() === '') {
+                errorMessage.innerText = 'Password cannot be empty';
+                errorMessage.style.display = 'block';
+                event.preventDefault();
+                return false;
+            } else {
+                errorMessage.style.display = 'none';
+                return true;
+            }
+        }
+
+        function togglePasswordVisibility() {
+            var passwordField = document.getElementById('password');
+            var eyeIcon = document.getElementById('eye-icon');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Student Login</h2>
+            <form action="/student_login/" method="post" onsubmit="return validateForm(event)">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <div class="input-group-append">
+                            <span class="input-group-text eye-icon" id="eye-icon" onclick="togglePasswordVisibility()">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <a href="/student_reg/" class="btn btn-link text-center">Don't have an account? Register</a>
+                <div id="error-message" class="error-message">
+                    {% if msg %}
+                        <script type="text/javascript">
+                            alert("{{ msg }}");
+                        </script>
+                    {% endif %}
+                </div>
+                <div style="text-align:right;">
+                <a href="/student_forget_password/" >Forgot Password</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

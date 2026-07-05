@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Login</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* Background Image with Blur */
+        body {
+            background: url('https://tse2.mm.bing.net/th?id=OIP.4XilhnWaJuvneIF6HF4AzgHaEO&pid=Api&P=0&h=180') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Transparent form container */
+        .login-container {
+            background: transparent; /* Transparent background */
+            border: 2px solid rgba(255, 255, 255, 0.5); /* Light border for visibility */
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Font styling */
+        h1, label, p, input, button {
+            color: black; /* Black font color */
+        }
+
+        /* Input fields */
+        input {
+            background: rgba(255, 255, 255, 0.5); /* Semi-transparent input background */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 0.75rem 2rem; /* Adjusted padding for larger size */
+            width: 100%; /* Full width */
+            font-size: 1rem; /* Font size */
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #facc15; /* Yellow border on focus */
+            box-shadow: 0 0 5px #facc15;
+        }
+
+        /* Submit button hover effect */
+        button {
+            transition: all 0.3s ease;
+            font-size: 1rem; /* Font size */
+        }
+
+        button:hover {
+            background-color: #facc15;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen">
+
+    <div class="login-container p-8 rounded-lg shadow-xl max-w-lg w-full">
+        <h1 class="text-4xl font-bold text-center mb-8">Agency Login</h1>
+        
+        <!-- Error Message Display -->
+        {% if mm %}
+        <div class="bg-red-500 text-white p-3 rounded-md mb-4">
+            <strong>Error:</strong> {{ mm }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/agency_login/" class="space-y-6" id="loginForm">
+            {% csrf_token %}
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email" class="block text-lg font-medium">Email address</label>
+                <input type="email" id="email" name="email" placeholder="Enter email"
+                       class="w-full shadow-sm focus:ring-2 focus:ring-yellow-500" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group relative">
+                <label for="password" class="block text-lg font-medium">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password"
+                       class="w-full shadow-sm focus:ring-2 focus:ring-yellow-500" required>
+                <button type="button" id="togglePassword" class="absolute right-4 top-10 text-gray-600">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-yellow-500 text-black py-3 rounded-md font-semibold hover:bg-yellow-400">
+                Login
+            </button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="text-center mt-6">
+            <p class="text-sm">Don't have an account? 
+                <a href="{% url 'agency_reg' %}" class="text-yellow-600 hover:underline">Register</a>
+            </p>
+
+            <p class="text-sm">
+                <a href="{% url 'agency_forget_password' %}" class="text-yellow-600 hover:underline">Forgot Password</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Error Message Popup -->
+    {% if error_message %}
+    <script type="text/javascript">
+        window.onload = function() {
+            alert("{{ error_message }}");
+        };
+    </script>
+    {% endif %}
+
+    <!-- JS for Password Toggle -->
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordField = document.getElementById('password');
+            const icon = this.querySelector('i');
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Email Validation and Lowercase Conversion
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            const emailField = document.getElementById('email');
+            const email = emailField.value.trim().toLowerCase();
+
+            if (!email.includes('@') || !email.endsWith('.com')) {
+                alert('Please enter a valid email address (e.g., example@domain.com).');
+                event.preventDefault();
+            }
+            emailField.value = email; // Convert to lowercase
+        });
+    </script>
+</body>
+</html>

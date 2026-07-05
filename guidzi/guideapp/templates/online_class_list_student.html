@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Classes</title>
+    <!-- Include Tailwind CSS for styling (optional, if you want a nice design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Navigation Bar (Optional) -->
+    <nav class="bg-blue-500 p-4 text-white">
+        <ul class="flex space-x-4">
+            <li><a href="/index/" class="hover:underline">Home</a></li>
+           
+            <li><a href="/logout/" class="hover:underline">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container mx-auto mt-10 p-4">
+        <h1 class="text-3xl font-semibold mb-6 text-center">Online Classes</h1>
+
+        <!-- List of Classes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for video in classes %}
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-2">{{ video.title }}</h3>
+                    <p class="text-gray-700 mb-4">{{ video.description }}</p>
+
+                    <!-- Check if video exists -->
+                    {% if video.video_file %}
+                        <video controls class="w-full mb-4">
+                            <source src="{{ video.video_file.url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    {% else %}
+                        <p class="text-red-500">No video available for this class.</p>
+                    {% endif %}
+
+                    {% if video.links %}
+                    <p>
+                        <a href="{{ video.links }}" target="_blank" class="text-blue-500 hover:underline">
+                            {{ video.links }}
+                        </a>
+                    </p>
+                        {% endif %}
+                </div>
+            {% empty %}
+                <p class="text-center text-gray-500">No online classes available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-500 text-white p-4 text-center mt-10">
+        <p>&copy; 2025 Online Classes Platform</p>
+    </footer>
+</body>
+</html>

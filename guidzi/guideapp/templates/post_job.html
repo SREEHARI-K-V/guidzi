@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Job</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Body Background Image with Blur Effect */
+        body {
+            background-image: url('https://tse1.mm.bing.net/th?id=OIP.hIwx5vz4KPp7sML1PgASUQHaDt&pid=Api&P=0&h=180');
+            background-size: cover;
+            background-position: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        /* Form Container Styling */
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            max-width: 600px; /* Reduce form width */
+            padding: 20px; /* Compact padding */
+        }
+
+        /* Input Focus Effect */
+        .form-control {
+            transition: all 0.3s ease;
+            border-color: #8b5c00;
+        }
+        .form-control:focus {
+            border-color: #8b5c00;
+            box-shadow: 0 0 8px rgba(139, 92, 0, 0.5);
+        }
+
+        /* Button Styling */
+        .btn-yellow {
+            background-color: #ffc107;
+            color: white;
+        }
+        .btn-yellow:hover {
+            background-color: #ffa000;
+        }
+    </style>
+</head>
+<body class="py-8 flex items-center justify-center">
+
+    <!-- Main Container -->
+    <div class="form-container mx-auto">
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="{% url 'agency_home' %}" class="inline-flex items-center text-yellow-600 hover:text-yellow-800 text-lg font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7M5 12h14"></path>
+                </svg>
+                Back to Agency Home
+            </a>
+        </div>
+
+        <!-- Job Post Form Title -->
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Post a Job</h2>
+
+        <!-- Form -->
+        <form action="{% url 'post_job' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Agency Information -->
+            <div class="bg-yellow-50 p-4 rounded-lg shadow mb-4">
+                <p class="text-lg font-semibold text-gray-800">Agency Information</p>
+                <p><strong class="text-gray-700">Name:</strong> {{ full_name }}</p>
+                <p><strong class="text-gray-700">Email:</strong> {{ email }}</p>
+                <p><strong class="text-gray-700">Phone:</strong> {{ phone_number }}</p>
+                <p><strong class="text-gray-700">Address:</strong> {{ address }}</p>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="space-y-4">
+                <div>
+                    <label for="title" class="block text-gray-700">Job Title</label>
+                    <input type="text" id="title" name="title" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600" required>
+                </div>
+
+                <div>
+                    <label for="description" class="block text-gray-700">Job Description</label>
+                    <textarea id="description" name="description" rows="3" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600" required></textarea>
+                </div>
+
+                <div>
+                    <label for="location" class="block text-gray-700">Location</label>
+                    <input type="text" id="location" name="location" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600" required>
+                </div>
+
+                <div>
+                    <label for="required_skills" class="block text-gray-700">Required Skills</label>
+                    <textarea id="required_skills" name="required_skills" rows="2" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600" required></textarea>
+                </div>
+
+                <div>
+                    <label for="contact_phone" class="block text-gray-700">Contact Phone</label>
+                    <input type="tel" id="contact_phone" name="contact_phone" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600" pattern="\d{10}" required>
+                </div>
+
+                <div>
+                    <label for="file" class="block text-gray-700">Upload File</label>
+                    <input type="file" id="file" name="file" class="form-control block w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-yellow-600">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-4">
+                <button type="submit" class="w-full btn-yellow py-2 rounded hover:bg-yellow-700 transition duration-300">Post Job</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

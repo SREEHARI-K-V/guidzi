@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Video Class</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body style="background: linear-gradient(to right, #8e9eab, #eef2f3);">
+    <div class="container">
+        <h2 class="my-4 text-center">Add a New Video Class</h2>
+        <form action="{% url 'online_class_form' %}" method="post" id="myForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="video_file">Video File:</label>
+                <input type="file" class="form-control-file" id="video_file" name="video_file" accept=".mp4,.avi,.mov,.mkv">
+            </div>
+            <div id="error-message" style="color: red; display: none;">Please upload a valid video file (e.g., .mp4, .avi, .mov).</div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="links">Links (Optional):</label>
+                <textarea class="form-control" id="links" name="links" rows="2"></textarea>
+            </div>
+            <div id="error-message" style="color: red; display: none;">Please enter a valid URL (e.g., https://example.com).</div>
+
+            <div id="error-message" style="color: red; display: none;">Please fill out at least one field: Video File or Links.</div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="{% url 'tindex' %}" class="btn btn-secondary ml-2">Back to Home</a>
+        </form>
+    </div>
+    <script>
+        document.getElementById('myForm').addEventListener('submit', function (e) {
+            // Get the values of the video file and links
+            var videoFile = document.getElementById('video_file').value;
+            var links = document.getElementById('links').value;
+    
+            // Check if both fields are empty
+            if (videoFile === '' && links === '') {
+                // Prevent form submission
+                e.preventDefault();
+    
+                // Show error message
+                document.getElementById('error-message').style.display = 'block';
+            } else {
+                // Hide error message if at least one field is filled
+                document.getElementById('error-message').style.display = 'none';
+            }
+        });
+
+
+        document.getElementById('video_file').addEventListener('change', function () {
+            var fileInput = this;
+            var errorMessage = document.getElementById('error-message');
+            var file = fileInput.files[0];
+    
+            // List of allowed video MIME types
+            var allowedTypes = ['video/mp4', 'video/avi', 'video/mov', 'video/mkv'];
+    
+            // Check if a file is selected and its type is in the allowed types
+            if (file) {
+                if (allowedTypes.indexOf(file.type) === -1) {
+                    // If the file type is not allowed, show the error message and clear the input
+                    errorMessage.style.display = 'block';
+                    fileInput.value = ''; // Clear the input
+                } else {
+                    // If the file type is allowed, hide the error message
+                    errorMessage.style.display = 'none';
+                }
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+
+
+        document.getElementById('links').addEventListener('blur', function () {
+            var linksInput = this;
+            var errorMessage = document.getElementById('error-message');
+            var urlPattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,6}(\/[\w.-]*)*\/?$/;
+    
+            var linkValue = linksInput.value.trim();
+    
+            // Check if the field is not empty and if it matches the URL pattern
+            if (linkValue && !urlPattern.test(linkValue)) {
+                errorMessage.style.display = 'block'; // Show error message if not valid
+            } else {
+                errorMessage.style.display = 'none'; // Hide error message if valid
+            }
+        });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

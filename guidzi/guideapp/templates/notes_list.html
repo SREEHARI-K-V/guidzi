@@ -1,0 +1,60 @@
+{% extends 'admin_panel.html' %}
+{% load static %}  <!-- Ensure that you are loading static files -->
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes List</title>
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}"> <!-- Bootstrap CSS -->
+    <style>
+        .card {
+            margin: 20px;
+            padding: 15px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+        }
+        .card-content {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="my-4">Notes List</h1>
+        <div class="row">
+            {% for note in notes %}
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title">{{ note.title }}</h2>
+                            <p class="card-content">{{ note.content }}</p>
+                            {% if note.file %}
+                                <p class="card-content">
+                                    <a href="{{ note.file.url }}" download>Download File</a>
+                                </p>
+                            {% endif %}
+                            <p class="card-footer">
+                                <small>Created at: {{ note.created_at }}</small>
+                                <a href="{% url 'note_delete' note.id %}" class="btn btn-danger btn-sm">Delete</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <a href="{% url 'admin_panel' %}" class="btn btn-primary mt-3">Back to Home</a>
+    </div>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script> <!-- Bootstrap JS -->
+</body>
+</html>
+{% endblock %}

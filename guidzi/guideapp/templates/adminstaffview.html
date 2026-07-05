@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Staff View</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .submit-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Staff View</h1>
+        
+        <h3>Teacher Details</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Department</th>
+                    <th>Phone Number</th>
+                    <th>Email</th>
+                    <th>Profile Picture</th>
+                    <th>Verify Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in staff %}
+                <tr>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.gender }}</td>
+                    <td>{{ teacher.department }}</td>
+                    <td>{{ teacher.phno }}</td>
+                    <td>{{ teacher.email }}</td>
+                    <td>
+                        {% if teacher.profilepic %}
+                        <img src="{{ teacher.profilepic.url }}" alt="Profile Picture" style="width: 50px; height: 50px;">
+                        {% else %}
+                        No Picture
+                        {% endif %}
+                    </td>
+                    <td>{{ teacher.verify_no }}</td>
+                    <td>
+                        <form action="{% url 'update_verify_no' teacher.id %}" method="POST">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="verify_no_{{ teacher.id }}">Enter Verify Number:</label>
+                                <input type="text" name="verify_no" id="verify_no_{{ teacher.id }}" value="{{ teacher.verify_no }}" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
